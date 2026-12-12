@@ -1,0 +1,86 @@
+Headline (tree+grass RMSE, mixed) by world and ratio
+method          FCLS+shade     RF    MLP  MLP+aug  L1 RF+neigh  L2 CNN  L2 CNN+aug  L2 CNN+aug8  L3 Transformer  L3 Transformer+aug
+world    ratio                                                                                                                     
+original 0.25        0.124  0.103  0.113    0.099        0.088   0.083       0.085        0.085           0.081               0.084
+         0.50        0.151  0.121  0.118    0.155        0.117   0.101       0.107        0.105           0.099               0.105
+         1.00        0.186  0.125  0.120    0.216        0.126   0.100       0.111        0.107           0.096               0.105
+         2.00        0.206  0.122  0.117    0.247        0.116   0.090       0.111        0.104           0.084               0.096
+         4.00        0.201  0.103  0.098    0.229        0.092   0.068       0.092        0.084           0.059               0.073
+         8.00        0.206  0.082  0.080    0.210        0.070   0.058       0.080        0.072           0.046               0.059
+         16.00       0.206  0.074  0.071    0.214        0.064   0.053       0.074        0.066           0.042               0.052
+shift    0.25        0.297  0.296  0.407    0.116        0.185   0.416       0.128        0.129           0.311               0.125
+         0.50        0.333  0.337  0.421    0.184        0.251   0.431       0.168        0.168           0.350               0.169
+         1.00        0.367  0.379  0.432    0.254        0.325   0.457       0.194        0.195           0.402               0.196
+         2.00        0.349  0.368  0.403    0.277        0.337   0.457       0.176        0.178           0.403               0.172
+         4.00        0.320  0.337  0.378    0.254        0.308   0.461       0.159        0.166           0.388               0.150
+         8.00        0.307  0.327  0.366    0.246        0.303   0.466       0.169        0.177           0.380               0.141
+         16.00       0.293  0.312  0.354    0.231        0.290   0.456       0.167        0.177           0.370               0.134
+
+=== L2 CNN+aug ===
+cost on original scenes vs un-augmented (positive = worse):
+ratio
+0.25     0.020
+0.50     0.061
+1.00     0.111
+2.00     0.236
+4.00     0.360
+8.00     0.388
+16.00    0.398
+beats best spectral (incl. MLP+aug) on every scene: {'original': np.int64(12), 'shift': np.int64(15)} / 16
+passes 20 % rule: {'original': np.int64(0), 'shift': np.int64(13)} / 16
+mean gain vs best spectral by ratio:
+world  original  shift
+ratio                 
+0.25      0.135 -0.107
+0.50      0.093  0.085
+1.00      0.067  0.238
+2.00      0.045  0.364
+4.00      0.053  0.374
+8.00     -0.008  0.313
+16.00    -0.050  0.278
+
+=== L2 CNN+aug8 ===
+cost on original scenes vs un-augmented (positive = worse):
+ratio
+0.25     0.017
+0.50     0.037
+1.00     0.067
+2.00     0.156
+4.00     0.227
+8.00     0.240
+16.00    0.232
+beats best spectral (incl. MLP+aug) on every scene: {'original': np.int64(16), 'shift': np.int64(15)} / 16
+passes 20 % rule: {'original': np.int64(0), 'shift': np.int64(12)} / 16
+mean gain vs best spectral by ratio:
+world  original  shift
+ratio                 
+0.25      0.136 -0.114
+0.50      0.114  0.087
+1.00      0.103  0.233
+2.00      0.106  0.358
+4.00      0.145  0.349
+8.00      0.099  0.280
+16.00     0.075  0.234
+
+=== L3 Transformer+aug ===
+cost on original scenes vs un-augmented (positive = worse):
+ratio
+0.25     0.040
+0.50     0.059
+1.00     0.091
+2.00     0.151
+4.00     0.237
+8.00     0.280
+16.00    0.239
+beats best spectral (incl. MLP+aug) on every scene: {'original': np.int64(16), 'shift': np.int64(15)} / 16
+passes 20 % rule: {'original': np.int64(5), 'shift': np.int64(12)} / 16
+mean gain vs best spectral by ratio:
+world  original  shift
+ratio                 
+0.25      0.146 -0.081
+0.50      0.109  0.082
+1.00      0.120  0.227
+2.00      0.172  0.378
+4.00      0.250  0.410
+8.00      0.254  0.427
+16.00     0.272  0.418

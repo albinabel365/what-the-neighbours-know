@@ -1,0 +1,50 @@
+Headline: tree+grass RMSE on MIXED pixels
+method             FCLS+shade     RF    MLP  L2 CNN  L2 CNN+aug8  L3 Transformer  L3 Transformer+aug8
+fold       factor                                                                                    
+A rural    4            0.373  0.362  0.361   0.347        0.337           0.362                0.348
+           8            0.341  0.326  0.325   0.309        0.298           0.343                0.307
+           16           0.326  0.303  0.300   0.280        0.274           0.351                0.281
+           32           0.325  0.294  0.289   0.254        0.266           0.368                0.270
+B built-up 4            0.364  0.331  0.335   0.309        0.305           0.311                0.303
+           8            0.322  0.296  0.300   0.267        0.263           0.268                0.259
+           16           0.278  0.275  0.280   0.241        0.236           0.237                0.228
+           32           0.241  0.262  0.267   0.225        0.220           0.216                0.207
+
+tree+grass RMSE on ALL evaluated pixels
+method             FCLS+shade     RF    MLP  L2 CNN  L2 CNN+aug8  L3 Transformer  L3 Transformer+aug8
+fold       factor                                                                                    
+A rural    4            0.406  0.329  0.319   0.303        0.210           0.369                0.184
+           8            0.392  0.303  0.290   0.286        0.224           0.408                0.202
+           16           0.383  0.287  0.274   0.267        0.238           0.433                0.234
+           32           0.378  0.282  0.269   0.248        0.245           0.446                0.257
+B built-up 4            0.318  0.341  0.370   0.277        0.268           0.277                0.268
+           8            0.283  0.301  0.330   0.247        0.243           0.251                0.240
+           16           0.249  0.274  0.300   0.227        0.221           0.227                0.216
+           32           0.226  0.260  0.280   0.217        0.212           0.212                0.202
+
+mixed pixels in evaluation sample
+fold        factor
+A rural     4          1659
+            8          2813
+            16         4568
+            32         4982
+B built-up  4          7075
+            8         11088
+            16        16965
+            32        16102
+
+L2 CNN                 gain vs best spectral: A f4: +4%, A f8: +5%, A f16: +7%, A f32: +12%, B f4: +7%, B f8: +10%, B f16: +13%, B f32: +7%
+L2 CNN+aug8            gain vs best spectral: A f4: +7%, A f8: +8%, A f16: +9%, A f32: +8%, B f4: +8%, B f8: +11%, B f16: +14%, B f32: +9%
+L3 Transformer         gain vs best spectral: A f4: -0%, A f8: -5%, A f16: -17%, A f32: -27%, B f4: +6%, B f8: +10%, B f16: +14%, B f32: +11%
+L3 Transformer+aug8    gain vs best spectral: A f4: +4%, A f8: +6%, A f16: +6%, A f32: +6%, B f4: +8%, B f8: +13%, B f16: +17%, B f32: +14%
+
+per-class RMSE on mixed pixels (mean over folds and f)
+class                grass   soil   tree  water
+method                                         
+FCLS+shade           0.357  0.286  0.286  0.144
+RF                   0.333  0.217  0.280  0.102
+MLP                  0.332  0.211  0.282  0.097
+L2 CNN               0.303  0.202  0.255  0.093
+L2 CNN+aug8          0.298  0.191  0.252  0.097
+L3 Transformer       0.332  0.196  0.282  0.092
+L3 Transformer+aug8  0.298  0.186  0.252  0.090

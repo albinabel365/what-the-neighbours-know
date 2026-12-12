@@ -1,0 +1,159 @@
+Headline: tree+grass RMSE on mixed pixels (mean over 3 test scenes; L1/L2 also over 3 train seeds)
+method              FCLS+shade     RF    MLP  L1 RF+neigh  L2 CNN  L3 Transformer  L4 Transformer+variogram  L4c Transformer+window stats
+range factor ratio                                                                                                                       
+8     4      2.00        0.216  0.129  0.123        0.122   0.098           0.090                     0.090                         0.094
+      8      1.00        0.188  0.129  0.121        0.129   0.104           0.102                     0.101                         0.103
+      16     0.50        0.156  0.123  0.119        0.120   0.103           0.101                     0.102                         0.103
+      32     0.25        0.124  0.103  0.113        0.088   0.084           0.081                     0.081                         0.082
+16    4      4.00        0.207  0.107  0.104        0.096   0.075           0.066                     0.068                         0.072
+      8      2.00        0.200  0.124  0.118        0.117   0.091           0.084                     0.083                         0.088
+      16     1.00        0.188  0.125  0.117        0.125   0.100           0.095                     0.096                         0.099
+      32     0.50        0.145  0.119  0.117        0.116   0.099           0.097                     0.099                         0.099
+32    4      8.00        0.205  0.083  0.080        0.071   0.059           0.048                     0.052                         0.053
+      8      4.00        0.197  0.100  0.096        0.091   0.066           0.056                     0.061                         0.064
+      16     2.00        0.202  0.120  0.112        0.115   0.085           0.080                     0.078                         0.084
+      32     1.00        0.181  0.122  0.120        0.124   0.097           0.092                     0.094                         0.099
+64    4      16.00       0.206  0.074  0.071        0.065   0.054           0.042                     0.049                         0.048
+      8      8.00        0.206  0.082  0.080        0.070   0.057           0.045                     0.053                         0.054
+      16     4.00        0.200  0.100  0.094        0.088   0.065           0.056                     0.060                         0.078
+      32     2.00        0.204  0.115  0.114        0.112   0.088           0.081                     0.085                         0.095
+
+=== L1 RF+neigh vs best lower rung ===
+ range  factor  ratio best_lower  best_lower_rmse  rung_rmse  gain_mean  gain_min  helps
+     8       4   2.00        MLP            0.123      0.122      0.016     0.005  False
+     8       8   1.00        MLP            0.121      0.129     -0.063    -0.070  False
+     8      16   0.50        MLP            0.119      0.120     -0.005    -0.016  False
+     8      32   0.25         RF            0.103      0.088      0.149     0.127  False
+    16       4   4.00        MLP            0.104      0.096      0.068     0.048  False
+    16       8   2.00        MLP            0.118      0.117      0.015     0.010  False
+    16      16   1.00        MLP            0.117      0.125     -0.061    -0.080  False
+    16      32   0.50        MLP            0.117      0.116      0.012    -0.002  False
+    32       4   8.00        MLP            0.080      0.071      0.110     0.096  False
+    32       8   4.00        MLP            0.096      0.091      0.054     0.011  False
+    32      16   2.00        MLP            0.112      0.115     -0.028    -0.033  False
+    32      32   1.00        MLP            0.120      0.124     -0.029    -0.033  False
+    64       4  16.00        MLP            0.071      0.065      0.087     0.028  False
+    64       8   8.00        MLP            0.080      0.070      0.123     0.076  False
+    64      16   4.00        MLP            0.094      0.088      0.057     0.041  False
+    64      32   2.00        MLP            0.114      0.112      0.013    -0.012  False
+helps in 0 / 16 cells
+
+=== L2 CNN vs best lower rung ===
+ range  factor  ratio  best_lower  best_lower_rmse  rung_rmse  gain_mean  gain_min  helps
+     8       4   2.00 L1 RF+neigh            0.122      0.098      0.198     0.194  False
+     8       8   1.00         MLP            0.121      0.104      0.147     0.144  False
+     8      16   0.50         MLP            0.119      0.103      0.136     0.122  False
+     8      32   0.25 L1 RF+neigh            0.088      0.084      0.049     0.027  False
+    16       4   4.00 L1 RF+neigh            0.096      0.075      0.217     0.212   True
+    16       8   2.00 L1 RF+neigh            0.117      0.091      0.217     0.207   True
+    16      16   1.00         MLP            0.117      0.100      0.149     0.143  False
+    16      32   0.50 L1 RF+neigh            0.116      0.099      0.143     0.118  False
+    32       4   8.00 L1 RF+neigh            0.071      0.059      0.170     0.161  False
+    32       8   4.00 L1 RF+neigh            0.091      0.066      0.275     0.247   True
+    32      16   2.00         MLP            0.112      0.085      0.239     0.221   True
+    32      32   1.00         MLP            0.120      0.097      0.193     0.165  False
+    64       4  16.00 L1 RF+neigh            0.065      0.054      0.171     0.127  False
+    64       8   8.00 L1 RF+neigh            0.070      0.057      0.181     0.160  False
+    64      16   4.00 L1 RF+neigh            0.088      0.065      0.266     0.243   True
+    64      32   2.00 L1 RF+neigh            0.112      0.088      0.214     0.202   True
+helps in 6 / 16 cells
+
+=== L3 Transformer vs best lower rung ===
+ range  factor  ratio best_lower  best_lower_rmse  rung_rmse  gain_mean  gain_min  helps
+     8       4   2.00     L2 CNN            0.098      0.090      0.075     0.071  False
+     8       8   1.00     L2 CNN            0.104      0.102      0.020     0.016  False
+     8      16   0.50     L2 CNN            0.103      0.101      0.015     0.008  False
+     8      32   0.25     L2 CNN            0.084      0.081      0.036     0.029  False
+    16       4   4.00     L2 CNN            0.075      0.066      0.127     0.121  False
+    16       8   2.00     L2 CNN            0.091      0.084      0.082     0.063  False
+    16      16   1.00     L2 CNN            0.100      0.095      0.046     0.023  False
+    16      32   0.50     L2 CNN            0.099      0.097      0.020     0.006  False
+    32       4   8.00     L2 CNN            0.059      0.048      0.191     0.177  False
+    32       8   4.00     L2 CNN            0.066      0.056      0.140     0.132  False
+    32      16   2.00     L2 CNN            0.085      0.080      0.063     0.039  False
+    32      32   1.00     L2 CNN            0.097      0.092      0.052     0.035  False
+    64       4  16.00     L2 CNN            0.054      0.042      0.222     0.201   True
+    64       8   8.00     L2 CNN            0.057      0.045      0.211     0.201   True
+    64      16   4.00     L2 CNN            0.065      0.056      0.142     0.123  False
+    64      32   2.00     L2 CNN            0.088      0.081      0.076     0.028  False
+helps in 2 / 16 cells
+
+=== L4 Transformer+variogram vs best lower rung ===
+ range  factor  ratio     best_lower  best_lower_rmse  rung_rmse  gain_mean  gain_min  helps
+     8       4   2.00 L3 Transformer            0.090      0.090     -0.000    -0.004  False
+     8       8   1.00 L3 Transformer            0.102      0.101      0.004    -0.003  False
+     8      16   0.50 L3 Transformer            0.101      0.102     -0.009    -0.013  False
+     8      32   0.25 L3 Transformer            0.081      0.081     -0.009    -0.025  False
+    16       4   4.00 L3 Transformer            0.066      0.068     -0.035    -0.041  False
+    16       8   2.00 L3 Transformer            0.084      0.083      0.004     0.002  False
+    16      16   1.00 L3 Transformer            0.095      0.096     -0.011    -0.023  False
+    16      32   0.50 L3 Transformer            0.097      0.099     -0.018    -0.025  False
+    32       4   8.00 L3 Transformer            0.048      0.052     -0.101    -0.105  False
+    32       8   4.00 L3 Transformer            0.056      0.061     -0.072    -0.093  False
+    32      16   2.00 L3 Transformer            0.080      0.078      0.018     0.010  False
+    32      32   1.00 L3 Transformer            0.092      0.094     -0.021    -0.059  False
+    64       4  16.00 L3 Transformer            0.042      0.049     -0.183    -0.210  False
+    64       8   8.00 L3 Transformer            0.045      0.053     -0.164    -0.193  False
+    64      16   4.00 L3 Transformer            0.056      0.060     -0.089    -0.141  False
+    64      32   2.00 L3 Transformer            0.081      0.085     -0.049    -0.084  False
+helps in 0 / 16 cells
+
+=== L4c Transformer+window stats vs best lower rung ===
+ range  factor  ratio     best_lower  best_lower_rmse  rung_rmse  gain_mean  gain_min  helps
+     8       4   2.00 L3 Transformer            0.090      0.094     -0.038    -0.044  False
+     8       8   1.00 L3 Transformer            0.102      0.103     -0.018    -0.033  False
+     8      16   0.50 L3 Transformer            0.101      0.103     -0.014    -0.014  False
+     8      32   0.25 L3 Transformer            0.081      0.082     -0.017    -0.043  False
+    16       4   4.00 L3 Transformer            0.066      0.072     -0.087    -0.120  False
+    16       8   2.00 L3 Transformer            0.084      0.088     -0.053    -0.065  False
+    16      16   1.00 L3 Transformer            0.095      0.099     -0.039    -0.059  False
+    16      32   0.50 L3 Transformer            0.097      0.099     -0.023    -0.050  False
+    32       4   8.00 L3 Transformer            0.048      0.053     -0.122    -0.136  False
+    32       8   4.00 L3 Transformer            0.056      0.064     -0.138    -0.170  False
+    32      16   2.00 L3 Transformer            0.080      0.084     -0.061    -0.113  False
+    32      32   1.00 L3 Transformer            0.092      0.099     -0.078    -0.162  False
+    64       4  16.00 L3 Transformer            0.042      0.048     -0.138    -0.147  False
+    64       8   8.00 L3 Transformer            0.045      0.054     -0.185    -0.216  False
+    64      16   4.00 L3 Transformer            0.056      0.078     -0.423    -0.753  False
+    64      32   2.00 L3 Transformer            0.081      0.095     -0.161    -0.194  False
+helps in 0 / 16 cells
+
+=== L4 (variogram) vs L4c (window stats): gain of variogram over control ===
+                     mean    min    max
+range factor ratio                     
+8     4      2.00   0.037  0.035  0.038
+      8      1.00   0.021  0.014  0.029
+      16     0.50   0.005  0.001  0.009
+      32     0.25   0.008 -0.002  0.017
+16    4      4.00   0.047  0.034  0.070
+      8      2.00   0.054  0.047  0.066
+      16     1.00   0.026  0.009  0.036
+      32     0.50   0.005 -0.009  0.024
+32    4      8.00   0.019 -0.004  0.035
+      8      4.00   0.057  0.027  0.094
+      16     2.00   0.074  0.050  0.112
+      32     1.00   0.051  0.008  0.089
+64    4      16.00 -0.039 -0.060 -0.023
+      8      8.00   0.018 -0.006  0.046
+      16     4.00   0.218  0.106  0.349
+      32     2.00   0.097  0.045  0.153
+
+Precision: sd of headline over training seeds
+method              FCLS+shade  L1 RF+neigh  L2 CNN  L3 Transformer  L4 Transformer+variogram  L4c Transformer+window stats  MLP  RF
+range factor ratio                                                                                                                  
+8     4      2.00          NaN       0.0001  0.0005          0.0006                       NaN                           NaN  NaN NaN
+      8      1.00          NaN       0.0003  0.0002          0.0004                       NaN                           NaN  NaN NaN
+      16     0.50          NaN       0.0005  0.0003          0.0005                       NaN                           NaN  NaN NaN
+      32     0.25          NaN       0.0005  0.0004          0.0003                       NaN                           NaN  NaN NaN
+16    4      4.00          NaN       0.0007  0.0007          0.0008                       NaN                           NaN  NaN NaN
+      8      2.00          NaN       0.0002  0.0008          0.0010                       NaN                           NaN  NaN NaN
+      16     1.00          NaN       0.0006  0.0003          0.0009                       NaN                           NaN  NaN NaN
+      32     0.50          NaN       0.0008  0.0009          0.0005                       NaN                           NaN  NaN NaN
+32    4      8.00          NaN       0.0003  0.0007          0.0004                       NaN                           NaN  NaN NaN
+      8      4.00          NaN       0.0005  0.0011          0.0005                       NaN                           NaN  NaN NaN
+      16     2.00          NaN       0.0013  0.0004          0.0007                       NaN                           NaN  NaN NaN
+      32     1.00          NaN       0.0012  0.0011          0.0002                       NaN                           NaN  NaN NaN
+64    4      16.00         NaN       0.0007  0.0006          0.0007                       NaN                           NaN  NaN NaN
+      8      8.00          NaN       0.0020  0.0008          0.0004                       NaN                           NaN  NaN NaN
+      16     4.00          NaN       0.0008  0.0010          0.0006                       NaN                           NaN  NaN NaN
+      32     2.00          NaN       0.0007  0.0001          0.0022                       NaN                           NaN  NaN NaN
