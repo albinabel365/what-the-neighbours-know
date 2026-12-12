@@ -2,7 +2,7 @@
 
 **Mixed-pixel unmixing with only four colour bands.** This is a pre-registered test of FCLS, random forests, CNNs and *transformer abundance regression* (neighbourhood attention), on simulated and real imagery. It is the companion code for the Medium article *What the Neighbours Know*.
 
-> **TL;DR.** In simulation, letting each pixel look at its neighbours cut tree/grass unmixing error by **20–42 %** against the best pixel-by-pixel method. A neighbourhood-attention transformer did best, and not because of parameter count. On real 1 m aerial imagery averaged to 4–32 m pixels, the gain was **4–17 %**. A colour-calibration shift of a few percent broke every learned model. With colour augmentation, only the spatial models recovered.
+> **TL;DR.** In simulation, letting each pixel look at its neighbours cut tree/grass unmixing error by **16–42 %** against the best pixel-by-pixel method. A neighbourhood-attention transformer did best, and not because of parameter count. On real 1 m aerial imagery averaged to 4–32 m pixels, the gain was **4–17 %**. A colour-calibration shift of a few percent broke every learned model. With colour augmentation, only the spatial models recovered.
 
 Everything runs on a laptop CPU. Every prediction, deviation and result is logged with dates in [PREREGISTRATION.md](PREREGISTRATION.md) (15 amendments, append-only).
 
